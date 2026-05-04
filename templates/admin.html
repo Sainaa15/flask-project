@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="admin-shell">
+        <section class="admin-topbar">
+            <div>
+                <div class="eyebrow">Admin dashboard</div>
+                <h1>Registered People</h1>
+                <p>View registration records and export them to Excel.</p>
+            </div>
+            <div class="admin-actions">
+                <a class="ghost-btn" href="{{ url_for('register') }}">Registration page</a>
+                <a class="primary-btn link-btn" href="{{ url_for('download_excel') }}">Download Excel</a>
+            </div>
+        </section>
+
+        <section class="stats-row">
+            <div class="stat-card">
+                <span>Total registrations</span>
+                <strong>{{ users|length }}</strong>
+            </div>
+            <div class="stat-card">
+                <span>Export format</span>
+                <strong>.xlsx</strong>
+            </div>
+        </section>
+
+        <section class="table-card">
+            <div class="table-title">
+                <h2>Registration list</h2>
+                <span>{{ users|length }} records</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Surname</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Registered At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if users %}
+                            {% for user in users %}
+                            <tr>
+                                <td>{{ user.id }}</td>
+                                <td>{{ user.firstname }}</td>
+                                <td>{{ user.surname }}</td>
+                                <td>{{ user.phone }}</td>
+                                <td><a href="mailto:{{ user.email }}">{{ user.email }}</a></td>
+                                <td>{{ user.created_at }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="empty">No registered users yet.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

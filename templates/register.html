@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="public-shell">
+        <section class="hero-panel">
+            <div class="eyebrow">Professional registration portal</div>
+            <h1>Register your details securely and easily.</h1>
+            <p>Complete the form below. Your information will be saved in the registration database for admin review.</p>
+            <div class="feature-grid">
+                <div><span>✓</span> Clean form validation</div>
+                <div><span>✓</span> SQLite database</div>
+                <div><span>✓</span> Excel export ready</div>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <div class="form-heading">
+                <div class="logo-mark">R</div>
+                <div>
+                    <h2>Registration</h2>
+                    <p>Please enter accurate information.</p>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" class="form">
+                <div class="two-column">
+                    <div class="field-group">
+                        <label for="firstname">First name</label>
+                        <input id="firstname" type="text" name="firstname" placeholder="Enter first name" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="surname">Surname</label>
+                        <input id="surname" type="text" name="surname" placeholder="Enter surname" required>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="phone">Phone number</label>
+                    <input id="phone" type="tel" name="phone" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="email">Email address</label>
+                    <input id="email" type="email" name="email" placeholder="{{ email_example }}" required>
+                    <small>Email format example: {{ email_example }}</small>
+                </div>
+
+                <button type="submit" class="primary-btn">Submit registration</button>
+            </form>
+
+            <p class="admin-link">Admin access: <a href="{{ url_for('admin') }}">Open dashboard</a></p>
+        </section>
+    </main>
+</body>
+</html>
